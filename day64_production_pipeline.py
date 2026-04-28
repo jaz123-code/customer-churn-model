@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 from xgboost import XGBClassifier
 from sklearn.metrics import roc_auc_score
-from day50_tree_models import X_train, y_train, X_test, y_test, df
+from day50_tree_models import X_train, y_train, X_test, y_test, X, y
 
 class ChurnModel:
     def __init__(self):
@@ -13,7 +13,7 @@ class ChurnModel:
             learning_rate=0.05,
             scale_pos_weight=5,
             random_state=42,
-            eval_metrics="logloss"
+            eval_metric="logloss"
         )
         self.threshold=0.4
     def preprocess(self,df):
@@ -42,11 +42,11 @@ class ChurnModel:
         joblib.dump(self,path)
     @staticmethod
     def load(path):
-        joblib.load(path)
+        return joblib.load(path)
 
 churn_model=ChurnModel()
-X_processed=churn_model.preprocess(df)
-churn_model.train(X_processed, y)
-print("ROC-AUC", churn_model.evaluate(X_processed,y))
+churn_model.train(X_train, y_train)
+auc_score = churn_model.evaluate(X_test, y_test)
+print("ROC-AUC:", auc_score)
 churn_model.save("churn_model.pkl2")
 load_model=ChurnModel.load("churn_model.pkl2")

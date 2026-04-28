@@ -13,8 +13,8 @@ print(df.info())
 print(df["Churn?"].value_counts())
 print(df["Churn?"].value_counts(normalize=True)*100)
 print(df.isnull().sum())
-categorical_cols=df.select_dtypes(include=["object"]).columns
-numerical_cols=df.select_dtypes(exclude=["object"]).columns
+categorical_cols=df.select_dtypes(include=["O", "str"]).columns
+numerical_cols=df.select_dtypes(exclude=["O", "str"]).columns
 
 print("\nCategorical columns:")
 print(categorical_cols)

@@ -4,7 +4,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
 
 #load_data
-df=pd.read_csv("customer_churn/data/churn.csv")
+df=pd.read_csv("data/churn.csv")
 
 # Feature Engineering
 df.drop(columns=["Phone", "State", "Area Code"], inplace=True)

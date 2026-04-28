@@ -3,7 +3,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
 from sklearn.model_selection import train_test_split
 import pandas as pd
-df=pd.read_csv("customer_churn/data/churn.csv")
+df=pd.read_csv("data/churn.csv")
 
 # Feature Engineering
 df.drop(columns=["Phone", "State", "Area Code"], inplace=True)

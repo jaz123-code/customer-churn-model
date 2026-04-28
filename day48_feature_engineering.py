@@ -1,6 +1,6 @@
 import pandas as pd
 
-df=pd.read_csv("customer_churn/data/churn.csv")
+df=pd.read_csv("data/churn.csv")
 #drop non informative columns (fixing typos in column names and comments)
 df.drop(columns=["Phone", "State", "Area Code"], inplace=True)
 

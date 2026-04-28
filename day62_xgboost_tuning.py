@@ -5,8 +5,7 @@ from day50_tree_models import X_train, y_train, X_test, y_test
 xgb=xg(
     random_state=42,
     scale_pos_weight=5,
-    use_label_encoder=False,
-    eval_metrics="logloss"
+    eval_metric="logloss"
 )
 
 param_grid={
